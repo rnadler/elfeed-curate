@@ -202,8 +202,10 @@ The following key combinations are used to exit the annotation buffer:
 The =x= key (=elfeed-curate-export-entries=) takes the following actions:
 
 1. All displayed or selected search entries are grouped based on their *subject matter* tagging.
-   * Tags are converted to group headings by replacing =_= characters with a
-     space and capitalizing all words. E.g. the =med_dev= tag becomes "Med Dev".
+   * Tags are converted to group headings by replacing =_= characters with a space
+     and capitalizing all words. E.g. the =med_dev= tag becomes "Med Dev". If the
+     tag ends with an underscore (=_=), remove it and uppercase the result (=bci_=
+     --> BCI).
    * Tags to be excluded from the subject categories are specified in
      =elfeed-curate-group-exclude-tag-list=. Non-subject group tags should be
      added to this list.

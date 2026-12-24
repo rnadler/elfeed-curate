@@ -1,5 +1,9 @@
 #+TITLE: Changes
 
+*** 0.3.2 (2026-12-23)
+
+- Support tag to all caps group name syntax (=bci_= --> BCI).
+  
 *** 0.3.1 (2026-03-22)
 
 - Extract author from the URL content when creating a link from the entry buffer.

@@ -3,7 +3,7 @@
 ;; Copyright (C) 2023 Robert Nadler <robert.nadler@gmail.com>
 
 ;; Author: Robert Nadler <robert.nadler@gmail.com>
-;; Version: 0.3.1
+;; Version: 0.3.2
 ;; Package-Requires: ((emacs "27.1") (elfeed "3.4.1"))
 ;; Keywords: news
 ;; URL: https://github.com/rnadler/elfeed-curate
@@ -328,9 +328,16 @@ Add a hook to either `elfeed-tag-hooks` or `elfeed-untag-hooks`"
                           (replace-regexp-in-string "\n" "\n  " annotation))))))))
 
 (defun elfeed-curate-tag-to-group-name (tag)
-  "Convert TAG to a human readable title string.
-Split on '_' and capitalize each word. e.g. tag_name `-->' Tag Name"
-  (capitalize (replace-regexp-in-string "_" " " (format "%s" tag))))
+  "Convert TAG to a human-readable group name.
+Replace underscores with spaces and capitalize each word.
+If TAG ends with an underscore, remove it and uppercase the result."
+  (let* ((name (format "%s" tag))
+         (all-caps (string-suffix-p "_" name))
+         (title (replace-regexp-in-string
+                 "_" " " (if all-caps (substring name 0 -1) name))))
+    (if all-caps
+        (upcase title)
+      (capitalize title))))
 
 (defun elfeed-curate-add-org-group (group entries show-group-count)
   "Add a GROUP of elfeed ENTRIES to the org buffer.
